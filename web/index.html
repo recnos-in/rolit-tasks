@@ -13,7 +13,7 @@
     <meta name="apple-mobile-web-app-title" content="Lific" />
     <!-- Match the installed app's default. The boot script applies the
          reader's choice before first paint, even if it differs from the OS. -->
-    <meta name="theme-color" content="#1c221f" />
+    <meta name="theme-color" content="#2f2f2f" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,7 +32,7 @@
           themePref === "dark" ||
           (themePref !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
         if (dark) html.classList.add("dark");
-        else document.querySelector('meta[name="theme-color"]').content = "#fafcfb";
+        else document.querySelector('meta[name="theme-color"]').content = "#efefef";
 
         var accent = localStorage.getItem("lific_accent");
         html.setAttribute(

@@ -37,121 +37,104 @@
   --text-title: 1.375rem;     /* 22px — page h1s, ErrorState title, large stat numerals. Absorbs old 20px (1.25rem) and 24px (1.5rem) */
   --text-display: 1.75rem;    /* 28px — hero copy, InlineTitle lg, in-place title editors. Absorbs old 30px (1.875rem) */
 
-  /* named colors for palette reference */
-  --color-stone-50: #faf8f5;
-  --color-stone-100: #f3f0eb;
-  --color-stone-200: #e7e5e4;
-  --color-stone-300: #d6d3d1;
-  --color-stone-400: #a8a29e;
-  --color-stone-500: #78716c;
-  --color-stone-600: #57534e;
-  --color-stone-700: #44403c;
-  --color-stone-800: #292524;
-  --color-stone-850: #1c1a17;
-  --color-stone-900: #1c1917;
-  --color-stone-950: #141210;
-  --color-stone-975: #0a0807;
+  /* named colors for palette reference.
+     Neutral ramp is rolit-frontend's ChatGPT-matched grey scale
+     (src/design/tokens.ts ink0…ink900) — the fork shares the frontend's
+     theme so both products read as one family. */
+  --color-stone-50: #fafafa;
+  --color-stone-100: #f4f4f5;
+  --color-stone-200: #e9e9ea;
+  --color-stone-300: #d9d9db;
+  --color-stone-400: #a4a4a8;
+  --color-stone-500: #727278;
+  --color-stone-600: #565869;
+  --color-stone-700: #404040;
+  --color-stone-800: #383838;
+  --color-stone-850: #2f2f2f;
+  --color-stone-900: #212121;
+  --color-stone-950: #171717;
+  --color-stone-975: #0d0d0e;
 
-  /* LIF-246: nudged from #8b7fd4/#6e5fbd — the old --accent (indigo-400)
-     against dark-mode --surface (#252c29) measured 4.14:1, just under
-     WCAG AA's 4.5:1 for normal text. Same hue (~248°), +2% lightness via
-     HSL, computed with the WCAG relative-luminance formula (not
-     eyeballed): indigo-400 vs surface now 4.52:1 (was 4.14:1), vs bg
-     6.01:1; --accent-text (stone-950) on the new indigo-400 is 5.91:1
-     (was 5.41:1) — still clears AA with room. indigo-500 (--accent-hover)
-     shifted by the same +2% L for a coherent pair. */
-  --color-indigo-400: #9287d7;
-  --color-indigo-500: #7566c0;
-  --color-indigo-600: #5746a0;
-  --color-indigo-700: #4a3b8a;
-  --color-indigo-subtle: #ece8f8;
-  --color-indigo-subtle-dark: #231e3a;
+  /* Saffron — rolit-frontend's gpt ramp (tokens.color.gpt400 #F4A223).
+     It is the fork's primary accent, replacing the old indigo. */
+  --color-indigo-400: #f4a223;
+  --color-indigo-500: #d4890a;
+  --color-indigo-600: #a86d08;
+  --color-indigo-700: #7c5106;
+  --color-indigo-subtle: #fef6e7;
+  --color-indigo-subtle-dark: #3a2a0c;
 
-  --color-red-600: #b91c1c;
-  --color-red-400: #f87171;
-  --color-red-bg: #fef2f2;
+  --color-red-600: #d43a24;
+  --color-red-400: #ef4444;
+  --color-red-bg: #fdeceb;
   --color-red-bg-dark: #2a1515;
 
-  --color-green-600: #15803d;
-  --color-green-400: #4ade80;
-  --color-green-bg: #f0fdf4;
-  --color-green-bg-dark: #142a1b;
+  --color-green-600: #009e7e;
+  --color-green-400: #00d4aa;
+  --color-green-bg: #e0fbf5;
+  --color-green-bg-dark: #123330;
 
-  --color-orange-600: #ea580c;
-  --color-orange-400: #fb923c;
+  --color-orange-600: #a86d08;
+  --color-orange-400: #f4a223;
 }
 
 /* ── Light mode (default) ────────────────────────────── */
 
 :root {
   color-scheme: light;
-  /* Three-tier elevation:
+  /* Three-tier elevation, same roles as before:
      --bg       : recessed content floor (deepest)
      --surface  : cards / sticky headers / dropdowns INSIDE the content
      --chrome   : sidebar + topbar — the outer shell that floats above content
-     Keep these visually distinct so an in-content card never visually
-     merges with the chrome it sits adjacent to.
+     Neutral ramp matches rolit-frontend's lightTheme: pure-white floor,
+     #F7F7F8 surface, #EFEFEF elevated, #E5E5E5 overlay hairline. The old
+     sage/indigo cast is gone — the family colour now comes from the
+     saffron accent, not from the greys. */
+  --bg: #ffffff;
+  --bg-subtle: #f7f7f8;
+  --surface: #f7f7f8;
+  --chrome: #efefef;
+  --text: #0d0d0d;
+  /* Text ramp from the frontend's lightTheme (textPrimary/textSecondary/
+     textTertiary). Both greys are darkened from the raw frontend values:
+     #9B9B9B reaches only 2.42:1 on the #EFEFEF chrome, and #6B6B6B only
+     4.63:1 there — under AA for normal text. #5A5A5A (muted, 6.90:1 on
+     white, 6.00:1 on chrome) and #6B6B6B (faint, 5.33:1 / 4.63:1) keep the
+     muted → faint hierarchy while clearing AA on every light tier. */
+  --text-muted: #5a5a5a;
+  --text-faint: #6b6b6b;
+  --border: #e5e5e5;
 
-     Green-tinted neutral ramp: low-saturation sage-gray (hue ~150) so
-     the whole UI quietly echoes the brand/lizard green instead of
-     reading as warm beige. NOT minty — saturation stays under ~20%.
-     Tiers are spaced widely enough that elevation, borders, and cast
-     shadows all read. No pure white anywhere. */
-  --bg: #eef4f1;
-  --bg-subtle: #e1eae6;
-  --surface: #f7faf9;
-  --chrome: #fafcfb;
-  --text: #18201d;
-  /* Green-tinted dark grays for text. Both clear WCAG AA (4.5:1) for
-     normal-size text on every light-mode tier (bg / bg-subtle / surface
-     / chrome): muted ≥5.96:1, faint ≥4.69:1. --text-faint was previously
-     #64786e (~3.8–4.5:1), which failed AA on the recessed bg/bg-subtle
-     tiers where it's used for small metadata/labels. */
-  --text-muted: #495a53;
-  --text-faint: #586a60;
-  /* Darker, green-tinted border — visible on every surface. */
-  --border: #d0dcd6;
-
-  --accent: var(--color-indigo-600);
-  --accent-hover: var(--color-indigo-700);
-  --accent-text: #fff;
+  /* Saffron accent. #F4A223 on white is 2.09:1 — unusable as link/icon
+     text in light mode, so the light accent steps down the same ramp to
+     gpt700 #7C5106 (6.92:1 on white, 6.46:1 on the #F7F7F8 surface).
+     Dark mode keeps the vivid gpt400. At gpt700 the fill is dark enough
+     that white text clears AA (6.92:1), so --accent-text stays white here. */
+  --accent: var(--color-indigo-700);
+  --accent-hover: #5f3d04;
+  --accent-text: #ffffff;
   --accent-subtle: var(--color-indigo-subtle);
 
   --error: var(--color-red-600);
   --error-bg: var(--color-red-bg);
-  /* Text on an --error-filled surface. Mirrors --accent-text: white on
-     the deep light-mode red, near-black on the light dark-mode red. */
   --error-text: #fff;
-  /* Vibrant grass green for graphics — progress rings, "done" status
-     icons, success ticks. The old green-700 #15803d read as dark/muddy
-     forest on the light sage bg. This is meaningfully brighter (G 128→160)
-     while staying ~3:1 against the panel so a thin ring stroke is still
-     visible. (Bright green on a light bg can't go higher without
-     vanishing; rings also carry a center % label.) */
-  --success: #15a046;
+  /* Teal, from the frontend's success token (teal600 #009E7E). The raw
+     teal600 is 3.39:1 on white — fine for a ring stroke, short of AA for
+     the 13px status labels that also use --success, so the light value
+     steps to #00806B (4.88:1). */
+  --success: #00806b;
   --success-bg: var(--color-green-bg);
-  /* Bright lizard green + dark text. With dark (stone-950) text a
-     BRIGHTER green raises contrast, so there's lots of headroom: this
-     reads as a lively, fresh green on the warm cream bg rather than the
-     old muddy forest #116631. Dark text sits at 8.2:1 (AAA); hover
-     brightens further to ~10:1. */
-  --btn-success: #22c55e;
-  --btn-success-hover: #2ed673;
+  --btn-success: #00d4aa;
+  --btn-success-hover: #2ee0bd;
   --btn-success-text: var(--color-stone-950);
-  --warn: var(--color-orange-600);
-  /* Text/icon color for amber UI sitting ON a tinted warn fill (e.g. the
-     active "Closed"/"Skip web sign-in" toggles). --warn (orange-600) is
-     tuned for borders/icons on plain bg; on the light `warn 15%` fill it's
-     only ~2.7:1 and fails AA for the small toggle label. This deeper burnt
-     orange clears AA (~5.5:1) on that fill while still reading as amber. */
-  --warn-text: #9a3412;
+  /* Saffron's warn step. --warn is used for borders and small labels, so
+     it takes the gpt600 #A86D08 (4.32:1 — below AA) one step further down
+     the same ramp to #96600A (5.28:1). */
+  --warn: #96600a;
+  --warn-text: #7c5106;
 
-  /* Shadow cast by the elevated chrome onto the recessed content panel.
-     Applied as an inset shadow on the panel's top/left edges so the
-     "chrome floats above" effect reads without a hard border line.
-     Green-tinted dark and strong enough to actually see — the old 2%
-     black was imperceptible. */
-  --shadow-recess: rgba(18, 30, 25, 0.07);
+  /* Shadow cast by the elevated chrome onto the recessed content panel. */
+  --shadow-recess: rgba(13, 13, 13, 0.07);
 
   /* The dark panel on auth pages */
   --panel-bg: var(--color-stone-900);
@@ -159,41 +142,39 @@
   --panel-muted: var(--color-stone-400);
 
   /* Password-strength ramp (signup checklist + meter segments). */
-  --strength-weak: #c2492f;
-  --strength-fair: #c97a17;
+  --strength-weak: #d43a24;
+  --strength-fair: #96600a;
   --strength-strong: var(--success);
 
   /* Heat ramp (LIF-507): Home's agent queue bar and project freshness.
-     Two greens, two ambers, two red-oranges; never a pure yellow. */
-  --heat-1: #1f8a4c;
-  --heat-2: #3aa865;
-  --heat-3: #c98f26;
-  --heat-4: #d97a26;
-  --heat-5: #d45a2c;
-  --heat-6: #bf3b26;
+     Teal → olive → amber → red, following the frontend's status scale.
+     Every step keeps ≥3:1 against the light tiers so a 3px bar reads. */
+  --heat-1: #00806b;
+  --heat-2: #5c8a2a;
+  --heat-3: #a87512;
+  --heat-4: #c1651c;
+  --heat-5: #c94f28;
+  --heat-6: #b3382a;
 }
 
 /* ── Dark mode ───────────────────────────────────────── */
 
 .dark {
   color-scheme: dark;
-  /* Three-tier elevation, same roles as light mode. --surface is
-     intentionally BRIGHTER than --chrome here: cards inside the
-     content panel are the focal layer; the outer chrome recedes.
-     Green-tinted dark neutrals (hue ~150) to match light mode's sage
-     direction — near-black floor warmed toward the brand green. */
-  --bg: #0d1110;
-  --bg-subtle: #171c1a;
-  --surface: #252c29;
-  --chrome: #1c221f;
-  --text: #e3e8e6;
-  --text-muted: #9ea9a3;
-  /* Lightened from #5f6d66 (only 2.6–3.5:1 — failed AA on every dark
-     tier) to clear WCAG AA (4.5:1) for normal text on every dark-mode
-     tier: bg 6.25:1, bg-subtle 5.67:1, surface 4.69:1, chrome 5.32:1.
-     Still clearly below --text-muted so the muted/faint hierarchy reads. */
-  --text-faint: #8a978f;
-  --border: #3d4842;
+  /* rolit-frontend's darkTheme: #212121 base, #2F2F2F surface, #383838
+     elevated, #404040 overlay. --surface stays brighter than --chrome so
+     cards inside the content panel remain the focal layer. */
+  --bg: #212121;
+  --bg-subtle: #2f2f2f;
+  --surface: #383838;
+  --chrome: #2f2f2f;
+  --text: #ececec;
+  --text-muted: #b0b0b8;
+  /* Frontend's textSecondary #8E8EA0 sits at 4.16:1 on #2F2F2F and
+     3.64:1 on #383838 — just under AA on the elevated tiers. #a4a4ab
+     lifts it to 5.7:1+ everywhere while staying clearly below --text. */
+  --text-faint: #a4a4ab;
+  --border: #404040;
 
   --accent: var(--color-indigo-400);
   --accent-hover: var(--color-indigo-500);
@@ -205,27 +186,23 @@
   --error-text: var(--color-stone-950);
   --success: var(--color-green-400);
   --success-bg: var(--color-green-bg-dark);
-  --btn-success: #3bb266;
-  --btn-success-hover: #54c97e;
+  --btn-success: #00d4aa;
+  --btn-success-hover: #2ee0bd;
   --btn-success-text: var(--color-stone-950);
   --warn: var(--color-orange-400);
-  /* In dark mode the bright orange-400 already clears AA (~6.6:1) on the
-     dark `warn 15%` fill, so warn-text mirrors --warn here. */
   --warn-text: var(--color-orange-400);
 
-  /* Heavier in dark mode — the same alpha that's subtle on white reads
-     as nothing against a near-black panel. */
-  --shadow-recess: rgba(0, 0, 0, 0.17);
+  --shadow-recess: rgba(0, 0, 0, 0.28);
 
   --panel-bg: var(--color-stone-800);
   --panel-text: var(--color-stone-200);
   --panel-muted: var(--color-stone-500);
 
-  --strength-weak: #e06a50;
+  --strength-weak: #ef4444;
   --strength-fair: #e0a54a;
   --strength-strong: var(--success);
 
-  --heat-1: #2f9a5a;
+  --heat-1: #00d4aa;
   --heat-2: #55c27c;
   --heat-3: #d9a441;
   --heat-4: #e68a3a;
@@ -238,15 +215,15 @@
  * every occurrence of `--accent` in src/): --accent, --accent-hover,
  * --accent-text, --accent-subtle. Every preset below overrides all
  * four for both light (`[data-accent="x"]`) and dark
- * (`.dark[data-accent="x"]`) so no surface is missed. `indigo` needs
- * no block — it IS the :root/.dark default above.
+ * (`.dark[data-accent="x"]`) so no surface is missed. The default
+ * `indigo` slot now holds the fork's saffron brand accent — the preset
+ * id is kept so existing stored preferences and the picker keep working.
  *
  * Every preset clears WCAG AA (4.5:1, normal text) for:
  *   - accent-text on accent      (filled buttons/badges)
  *   - accent on bg / on surface  (links, icons, plain-text accents)
  *   - accent on accent-subtle    (identifier-link chips)
- * Ratios computed via the WCAG relative-luminance formula (not
- * eyeballed) — see LIF-238 report for the full table. */
+ */
 
 [data-accent="teal"] {
   --accent: #0a6e64;

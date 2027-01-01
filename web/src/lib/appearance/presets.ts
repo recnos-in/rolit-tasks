@@ -11,7 +11,9 @@ import type { AccentPreset } from "../theme";
  * source of truth for the actual CSS variable values.
  */
 export const ACCENT_PRESETS: { id: AccentPreset; label: string; swatch: string }[] = [
-  { id: "indigo", label: "Indigo", swatch: "#9287d7" },
+  // The default slot holds the fork's saffron brand accent; the id stays
+  // "indigo" so stored preferences and the `data-accent` selector keep working.
+  { id: "indigo", label: "Saffron", swatch: "#f4a223" },
   { id: "teal", label: "Teal", swatch: "#4dd9c7" },
   { id: "rose", label: "Rose", swatch: "#f27a9c" },
   { id: "amber", label: "Amber", swatch: "#e0a530" },
